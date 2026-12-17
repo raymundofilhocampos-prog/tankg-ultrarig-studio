@@ -1,0 +1,40 @@
+name: Build APK and EXE
+on: [push, workflow_dispatch]
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx electron-builder --win portable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TankG-Windows-EXE
+          path: dist/*.exe
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install
+      - run: mkdir -p www && cp index.html app.js www/
+      - run: npx cap init "TankG Studio" "com.tankg.ultrarig" --web-dir www
+      - run: npx cap add android
+      - run: |
+          python3 -c 'p="android/app/src/main/AndroidManifest.xml";s=open(p).read();perms="<uses-permission android:name=\"android.permission.BLUETOOTH\"/><uses-permission android:name=\"android.permission.BLUETOOTH_ADMIN\"/><uses-permission android:name=\"android.permission.BLUETOOTH_SCAN\"/><uses-permission android:name=\"android.permission.BLUETOOTH_CONNECT\"/><uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\"/>";open(p,"w").write(s.replace("<application",perms+"<application"))'
+      - uses: actions/upload-artifact@v4
+        with:
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TankG-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk

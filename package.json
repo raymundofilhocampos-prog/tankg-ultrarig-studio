@@ -1,0 +1,19 @@
+{
+  "name": "tankg-ultrarig-studio",
+  "version": "1.0.0",
+  "description": "Tank-G UltraRig 14.1 Web & Desktop Controller",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:exe": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  }
+}

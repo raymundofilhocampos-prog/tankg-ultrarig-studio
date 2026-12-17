@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tank-G UltraRig 14.1</title><style>
+body{font-family:sans-serif;background:#0f0f13;color:#eee;text-align:center;padding:8px;margin:0}
+.top,.bar{background:#1a1a22;padding:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;border-bottom:1px solid #2a2a35}
+button,.btn,select{padding:9px 11px;font-size:12px;border:0;border-radius:6px;cursor:pointer;font-weight:bold;color:#fff}
+select{background:#252530;border:1px solid #444}
+#btnBle{background:#007bff}.btn-o{background:#28a745}.btn-s{background:#e67e22}input[type=file]{display:none}
+.scene-btn{background:#2a2a35;border:1px solid #444;min-width:65px}
+.scene-btn.active{background:#00ff88;color:#000;border-color:#00ff88}.led{width:9px;height:9px;border-radius:50%;background:#444;display:inline-block;margin-right:4px}
+.led.on{background:#00ff88;box-shadow:0 0 8px #00ff88}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:420px;margin:10px auto}
+.pedal{background:#1e1e26;border:2px solid #333;border-radius:9px;padding:10px 4px;cursor:pointer;font-size:12px}
+.pedal.active{border-color:#00ff88;background:#182b24}.pedal .led{display:block;margin:0 auto 5px}
+.sliders{max-width:420px;margin:8px auto;background:#1a1a22;padding:10px;border-radius:9px;text-align:left}
+.sliders label{display:flex;justify-content:space-between;font-size:11px;margin-top:6px}
+input[type=range]{width:100%;accent-color:#00ff88}
+#log{background:#09090b;border:1px solid #222;color:#00ff88;font-family:monospace;font-size:11px;padding:7px;max-width:420px;margin:8px auto;height:90px;overflow-y:auto;text-align:left}
+</style></head><body>
+<div class="top"><button id="btnBle"><span class="led" id="bleLed"></span>BLE</button><label class="btn btn-o">Abrir<input type="file" id="fIn" accept=".json,.tkg,.prst,.patch,.dsl"></label><button class="btn-s" id="btnSave">Salvar JSON</button></div>
+<div class="bar"><select id="selBank"></select><select id="selSlot"></select><input type="text" id="pName" value="1A_Timbre" style="background:#1e1e26;border:1px solid #444;color:#fff;padding:7px;border-radius:6px;width:130px;text-align:center"></div>
+<div class="bar" id="sceneBar"></div>
+<div class="grid" id="pGrid"></div><div class="sliders" id="sBox"></div><div id="log">UltraRig 14.1 Clone pronto.</div>
+<script src="app.js"></script></body></html>
