@@ -9,7 +9,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npx electron-builder --win portable
+      - run: npx electron-builder --win portable --config.win.signAndEditExecutable=false
       - uses: actions/upload-artifact@v4
         with:
           name: TankG-Windows-EXE
@@ -24,15 +24,11 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
       - run: npm install
       - run: mkdir -p www && cp index.html app.js www/
       - run: npx cap init "TankG Studio" "com.tankg.ultrarig" --web-dir www
       - run: npx cap add android
-      - run: |
-          python3 -c 'p="android/app/src/main/AndroidManifest.xml";s=open(p).read();perms="<uses-permission android:name=\"android.permission.BLUETOOTH\"/><uses-permission android:name=\"android.permission.BLUETOOTH_ADMIN\"/><uses-permission android:name=\"android.permission.BLUETOOTH_SCAN\"/><uses-permission android:name=\"android.permission.BLUETOOTH_CONNECT\"/><uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\"/>";open(p,"w").write(s.replace("<application",perms+"<application"))'
-      - uses: actions/upload-artifact@v4
-        with:
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
